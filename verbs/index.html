@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동사 ます형 공부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+  /* 조사 공부와 같은 공책, 동사는 파란색 */
+  :root{
+    --desk:#edf3f9; --paper:#fffef9; --ink:#2f3a46; --soft:#6f7f91; --rule:#dbe6f2;
+    --main:#2f7fc1; --main-soft:#e3eff9; --hl:#fff1a8; --ok:#2c8a5a; --ok-soft:#e1f4e8; --bad:#d4553f; --bad-soft:#fbe7e2;
+    --kr:"Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--kr);line-height:1.7;font-size:15.5px}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+  .book{background:var(--paper);border-radius:6px 18px 18px 6px;box-shadow:0 10px 30px rgba(40,80,130,.12);border-left:10px solid var(--main);padding:22px 24px 26px;margin-bottom:18px}
+  .jp{font-family:var(--jp)}
+  .hello{display:flex;gap:16px;align-items:center;margin-bottom:10px}
+  .hello img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 2px 10px rgba(40,80,130,.18)}
+  h1{margin:0;font-size:24px;font-weight:400}
+  h1 b{font-family:var(--jp);color:var(--main)}
+  h2{font-size:19px;font-weight:400;margin:0 0 4px}
+  h2 .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--main);color:#fff;text-align:center;line-height:26px;font-size:14px;margin-right:6px}
+  h3.g{font-size:16px;font-weight:400;margin:16px 0 6px}
+  .sub{margin:2px 0 0;color:var(--soft);font-size:14px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tabs a{text-decoration:none}
+  button{font:inherit;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:var(--main)}
+  button:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+  button.main{background:var(--main);color:#fff;border-color:var(--main);font-weight:bold}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  /* 일본어 문장: 히라가나 + 작은 로마자(가려 두고 누르면 보이기), 바뀌는 부분은 형광펜 */
+  .s{display:inline-block;cursor:pointer}
+  .s .h{font-family:var(--jp);font-size:19px}
+  .s .r{display:block;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--soft);letter-spacing:.02em;line-height:1.3;filter:blur(4px);user-select:none;transition:filter .15s}
+  .s .r.on, body.rom-all .s .r, .opts button:disabled .s .r{filter:none;user-select:auto}
+  .p{background:linear-gradient(transparent 55%,var(--hl) 55%);color:var(--main);font-weight:700}
+  .s:hover .h{text-decoration:underline dotted var(--main)}
+  /* ① 네 가지 모양 */
+  .forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .form{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:10px;text-align:center}
+  .form .k{font-weight:bold}
+  .form .s .h{font-size:18px;white-space:nowrap}
+  .form .ko{font-size:13.5px;color:var(--soft)}
+  .form .when{font-size:12.5px;background:var(--main-soft);border-radius:8px;padding:2px 6px;margin-top:4px}
+  /* ② 그룹 */
+  .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .grp{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:10px 12px}
+  .grp b{color:var(--main)}
+  .grp .rule{font-size:13.5px;color:var(--soft);margin:2px 0 6px}
+  .grp .ex{font-family:var(--jp);font-size:17px;line-height:1.9}
+  .grp .ex span{color:var(--soft);font-family:var(--kr);font-size:12.5px}
+  table.u{border-collapse:collapse;width:100%;margin-top:10px;font-family:var(--jp);text-align:center;background:#fff;border-radius:12px;overflow:hidden}
+  table.u td{border:1px solid var(--rule);padding:4px 2px;font-size:17px}
+  table.u tr:first-child td{color:var(--soft)}
+  table.u tr:last-child td{color:var(--main);font-weight:700}
+  .how{background:var(--hl);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
+  /* ③ 동사 카드 */
+  .verbs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  .vb{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:6px 12px;cursor:pointer}
+  .vb:hover{border-color:var(--main)}
+  .vb .d{font-family:var(--jp);font-size:15px;color:var(--soft);min-width:4.2em}
+  .vb .arrow{color:var(--soft)}
+  .vb .m{font-family:var(--jp);font-size:20px;font-weight:700}
+  .vb .ko{margin-left:auto;font-size:14px;text-align:right}
+  .vb .gp{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;margin-left:4px;background:var(--main-soft);color:var(--main)}
+  .vb .gp.x{background:var(--bad-soft);color:var(--bad)}
+  /* 헷갈리는 짝 */
+  .pair{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin-top:12px}
+  .pair h3{margin:0 0 8px;font-size:17px;font-weight:400}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vs > div{background:var(--main-soft);border-radius:10px;padding:8px 10px}
+  .vs .ko{font-size:13.5px}
+  .vs .x{opacity:.75}
+  .vs .x .h{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .tip{font-size:14px;margin-top:8px;background:var(--hl);border-radius:10px;padding:6px 10px}
+  /* 퀴즈 */
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .bar{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin:8px 0 16px}
+  .bar i{display:block;height:100%;background:var(--main);transition:width .3s}
+  .tag{display:inline-block;font-size:12px;background:var(--hl);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+  .ask{font-size:17px;margin:0 0 6px}
+  .ask .jp{font-size:22px;color:var(--main);font-weight:700}
+  .sent{text-align:center;margin:6px 0 2px}
+  .sent .h{font-size:26px;line-height:2}
+  .sent .r{font-size:14px}
+  .bigw{text-align:center;font-family:var(--jp);font-weight:700;font-size:40px;line-height:1.8}
+  .blank{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--main);margin:0 3px}
+  .ko-q{text-align:center;color:var(--soft);font-size:14.5px;margin:0 0 4px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .opts button{border-radius:14px;padding:12px 8px;line-height:1.5}
+  .opts .pt{display:block;font-family:var(--jp);font-weight:700;font-size:21px}
+  .opts .kt{display:block;font-size:17px}
+  .opts button.right{border-color:var(--ok);background:var(--ok-soft)}
+  .opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opts button:disabled{cursor:default;color:var(--ink)}
+  .fb{display:flex;gap:12px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--ok-soft)}
+  .fb.no{background:var(--bad-soft)}
+  .fb img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+  .fb b{display:block}
+  .fb .why{font-size:14px}
+  .fb .s .h{font-size:17px}
+  .next{display:flex;justify-content:flex-end;margin-top:12px}
+  .result{text-align:center}
+  .face{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 14px rgba(40,80,130,.15)}
+  .score{font-size:52px;font-weight:bold;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:8px}
+  .score small{font-size:20px;color:var(--soft)}
+  .review{text-align:left;margin-top:16px}
+  .review h3{font-size:16px;margin:0 0 8px;font-weight:400}
+  .rv{background:var(--bad-soft);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:14px}
+  .rv .q{color:var(--soft)}
+  .rv .a{font-family:var(--jp);font-size:17px}
+  .rv .s .h{font-size:17px}
+  .allok{background:var(--ok-soft);border-radius:12px;padding:10px;color:var(--ok)}
+  .center{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .kinds{background:#fff;border:1px dashed #b9d1ea;border-radius:12px;padding:10px 16px;font-size:14.5px;margin:10px 0 14px}
+  .kinds li{margin:2px 0}
+  .best{font-size:13px;color:var(--soft);margin:10px 0 0}
+  .foot{text-align:center;color:var(--soft);font-size:12px;margin-top:6px}
+  .foot a{color:var(--main)}
+  @media (max-width:600px){
+    .book{padding:18px 14px 22px}
+    .forms{grid-template-columns:1fr 1fr}
+    .groups,.verbs,.vs{grid-template-columns:1fr}
+    .sent .h{font-size:21px}
+    table.u td{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="book">
+    <div class="hello"><img src="../chiikawa/hachi.jpg" alt="하치와레"><div>
+      <h1>동사 <b>ます형</b> 공부</h1>
+      <p class="sub">조사 다음 단계! 문장 끝을 '먹어요 · 안 먹어요 · 먹었어요 · 안 먹었어요'로 바꾸는 법이에요. 형광펜이 바뀌는 부분이고, 문장을 누르면 소리, 흐린 로마자를 누르면 읽는 법이 보여요.</p>
+    </div></div>
+    <div class="tabs">
+      <a href="#forms"><button>① 네 가지 모양</button></a>
+      <a href="#groups"><button>② ます 붙이는 법</button></a>
+      <a href="#verbs"><button>③ 여행 동사 22개</button></a>
+      <a href="#pairs"><button>④ 헷갈리는 짝</button></a>
+      <a href="#quiz"><button class="main">⑤ 헷갈리는 문제 풀기</button></a>
+      <button id="romAll">로마자 모두 보기</button>
+    </div>
+  </div>
+
+  <div class="book" id="forms">
+    <h2><span class="n">1</span>네 가지 모양만 외우면 끝</h2>
+    <p class="sub">ます형은 공손한 '~해요'체예요. 꼬리만 바꾸면 부정·과거가 돼요. (たべる = 먹다)</p>
+    <div class="forms" id="formList"></div>
+    <div class="how">💡 질문은 끝에 か만 붙여요: たべますか(먹어요?) · たべましたか(먹었어요?)</div>
+  </div>
+
+  <div class="book" id="groups">
+    <h2><span class="n">2</span>ます 붙이는 법 (동사 3그룹)</h2>
+    <p class="sub">사전에 나오는 모양(たべる, のむ…)에서 ます형을 만드는 규칙은 그룹마다 달라요.</p>
+    <div class="groups">
+      <div class="grp"><b>1그룹</b><div class="rule">끝 글자를 'い단'으로 바꾸고 ます</div>
+        <div class="ex">のむ → の<span class="p">み</span>ます <span>마시다</span><br>いく → い<span class="p">き</span>ます <span>가다</span><br>かう → か<span class="p">い</span>ます <span>사다</span></div></div>
+      <div class="grp"><b>2그룹</b><div class="rule">끝의 る를 떼고 ます</div>
+        <div class="ex">たべる → たべ<span class="p">ます</span> <span>먹다</span><br>みる → み<span class="p">ます</span> <span>보다</span><br>おきる → おき<span class="p">ます</span> <span>일어나다</span></div></div>
+      <div class="grp"><b>3그룹</b><div class="rule">딱 두 개, 통째로 외우기</div>
+        <div class="ex">する → <span class="p">し</span>ます <span>하다</span><br>くる → <span class="p">き</span>ます <span>오다</span></div></div>
+    </div>
+    <h3 class="g">1그룹: 끝 글자 바꾸는 표 (う단 → い단)</h3>
+    <table class="u">
+      <tr><td>う</td><td>く</td><td>ぐ</td><td>す</td><td>つ</td><td>ぬ</td><td>ぶ</td><td>む</td><td>る</td></tr>
+      <tr><td>い</td><td>き</td><td>ぎ</td><td>し</td><td>ち</td><td>に</td><td>び</td><td>み</td><td>り</td></tr>
+    </table>
+    <div class="how">🔍 <b>2그룹 알아보기</b>: る로 끝나고, る 바로 앞 글자가 'い단(い·き·み…)'이나 'え단(え·け·べ…)'이면 대부분 2그룹 (たべる, みる).<br>
+      ⚠️ <b>예외</b>: かえる(돌아가다)·はいる(들어가다)·はしる(달리다)·しる(알다)·きる(자르다)는 생긴 건 2그룹인데 <b>1그룹</b> → かえ<span class="p">り</span>ます</div>
+  </div>
+
+  <div class="book" id="verbs">
+    <h2><span class="n">3</span>여행에서 쓰는 동사 22개</h2>
+    <p class="sub">왼쪽이 사전 모양, 오른쪽이 ます형. 누르면 소리가 나와요. <span class="gp x" style="font-size:12px;border-radius:999px;padding:0 7px;background:var(--bad-soft);color:var(--bad)">예외</span> 표시는 꼭 외워요.</p>
+    <div class="verbs" id="verbList"></div>
+  </div>
+
+  <div class="book" id="pairs">
+    <h2><span class="n">4</span>헷갈리는 짝</h2>
+    <p class="sub">한국 사람이 자주 틀리는 것만 모았어요. 줄 그은 문장은 틀린 문장이에요.</p>
+    <div id="pairList"></div>
+  </div>
+
+  <div class="book" id="quiz"></div>
+
+  <div class="foot"><a href="../particles/">조사 공부</a> · <a href="../">처음으로</a><br>캐릭터 그림 © nagano · 개인 학습용 팬 페이지 · 기록은 이 기기 브라우저에만 저장돼요</div>
+</div>
+
+<script>
+// 표기: [ ] = 형광펜(바뀌는 부분, 로마자는 붙여 씀), { } = 조사(형광펜 없이 로마자만 띄어 씀), ＿＿ = 빈칸
+const FORMS = [
+  ["~해요", "たべ[ます]", "먹어요", "지금·평소·앞으로"],
+  ["~안 해요", "たべ[ません]", "안 먹어요", "지금·평소·앞으로 (부정)"],
+  ["~했어요", "たべ[ました]", "먹었어요", "지난 일"],
+  ["~안 했어요", "たべ[ませんでした]", "안 먹었어요", "지난 일 (부정)"],
+];
+// [사전형, ます형, 뜻, 그룹(1·2·3), 예외?]
+const VERBS = [
+  ["いく","いきます","가다",1],["くる","きます","오다",3],["かえる","かえります","돌아가다",1,true],
+  ["たべる","たべます","먹다",2],["のむ","のみます","마시다",1],["かう","かいます","사다",1],
+  ["みる","みます","보다",2],["する","します","하다",3],["まつ","まちます","기다리다",1],
+  ["のる","のります","타다",1],["おりる","おります","내리다",2],["あう","あいます","만나다",1],
+  ["はなす","はなします","말하다",1],["わかる","わかります","알다",1],["ある","あります","있다(물건)",1],
+  ["いる","います","있다(사람·동물)",2],["ねる","ねます","자다",2],["おきる","おきます","일어나다",2],
+  ["あるく","あるきます","걷다",1],["とる","とります","(사진) 찍다",1],["はいる","はいります","들어가다",1,true],
+  ["よむ","よみます","읽다",1],
+];
+// 헷갈리는 짝: a·b = [문장, 해석, 틀린 문장이면 true]
+const PAIRS = [
+  {t:"ません vs ませんでした", a:["たべ[ません]。","안 먹어요."], b:["たべ[ませんでした]。","안 먹었어요."],
+   tip:"ません은 지금·평소 '안 해요', 지난 일은 꼭 でした까지 붙여요. 'たべないでした'는 ✗"},
+  {t:"ます vs ました", a:["あした いき[ます]。","내일 가요."], b:["きのう いき[ました]。","어제 갔어요."],
+   tip:"あした(내일)·まいにち(매일)·いま(지금) → ます / きのう(어제)·けさ(오늘 아침)·せんしゅう(지난주) → ました"},
+  {t:"2그룹처럼 생긴 1그룹", a:["かえ[ります]。","돌아가요. ⭕"], b:["かえ[ます]。","✗ かえる는 1그룹이에요", true],
+   tip:"かえる·はいる·はしる·しる·きる(자르다)는 る를 り로 바꿔요. はいります(들어가요), はしります(달려요)"},
+  {t:"2그룹은 る만 떼기", a:["おき[ます]。","일어나요. ⭕"], b:["おき[ります]。","✗ る를 り로 바꾸지 않아요", true],
+   tip:"たべる·みる·ねる·おきる·おりる는 る를 떼고 바로 ます."},
+  {t:"3그룹 する·くる", a:["[き]ます。","와요. (くる)"], b:["[く]ります。","✗ くります는 없어요", true],
+   tip:"くる → きます, する → します. べんきょうする → べんきょうします(공부해요)처럼 する는 여기저기 붙어요."},
+  {t:"いきます vs きます", a:["おおさか{へ} [い]きます。","오사카에 가요."], b:["かんこく{から} [き]ます。","한국에서 와요."],
+   tip:"いきます = 가요, きます = 와요. い 하나 차이로 방향이 반대예요!"},
+  {t:"のります vs おります", a:["でんしゃ{に} の[ります]。","전철을 타요."], b:["でんしゃ{を} お[ります]。","전철에서 내려요."],
+   tip:"조사도 달라요: 타는 건 に, 내리는 건 を. (조사 공부 페이지에서 배운 그 함정!)"},
+  {t:"질문에 대답하기", a:["はい、たべ[ました]。","(먹었어요?) 네, 먹었어요."], b:["いいえ、たべ[ませんでした]。","(먹었어요?) 아뇨, 안 먹었어요."],
+   tip:"ますか로 물으면 ます/ません, ましたか로 물으면 ました/ませんでした로 대답해요."},
+];
+
+// 문제: k=종류. 변형·함정 = 사전형(d)+뜻(m)을 목표 모양(to)으로, 빈칸 = 문장(sent)+해석(ko), 뜻 = show를 보고 한국어 고르기
+const BANK = [
+  {k:"변형", d:"たべる", m:"먹다", to:"안 먹었어요", a:"たべませんでした", o:["たべません","たべました","たべないでした"], why:"과거 부정은 ませんでした. たべません은 '안 먹어요'."},
+  {k:"변형", d:"いく", m:"가다", to:"갔어요", a:"いきました", o:["いきます","いきません","いくました"], why:"1그룹: く→き + ました."},
+  {k:"변형", d:"のむ", m:"마시다", to:"안 마셔요", a:"のみません", o:["のみませんでした","のむません","のみました"], why:"1그룹: む→み + ません."},
+  {k:"변형", d:"みる", m:"보다", to:"봤어요", a:"みました", o:["みりました","みます","みませんでした"], why:"2그룹: る만 떼고 ました. みりました ✗"},
+  {k:"변형", d:"かう", m:"사다", to:"사요", a:"かいます", o:["かうます","かわます","かえます"], why:"1그룹: う→い + ます."},
+  {k:"변형", d:"まつ", m:"기다리다", to:"기다려요", a:"まちます", o:["まつます","までます","まします"], why:"1그룹: つ→ち + ます."},
+  {k:"변형", d:"はなす", m:"말하다", to:"말했어요", a:"はなしました", o:["はなすました","はなさました","はなしません"], why:"1그룹: す→し + ました."},
+  {k:"변형", d:"ねる", m:"자다", to:"안 자요", a:"ねません", o:["ねりません","ねませんでした","ねます"], why:"2그룹: る만 떼고 ません."},
+  {k:"변형", d:"あるく", m:"걷다", to:"걸었어요", a:"あるきました", o:["あるくました","あるかました","あるきません"], why:"1그룹: く→き + ました."},
+  {k:"변형", d:"よむ", m:"읽다", to:"안 읽었어요", a:"よみませんでした", o:["よまませんでした","よみません","よむませんでした"], why:"1그룹: む→み + ませんでした."},
+  {k:"변형", d:"とる", m:"찍다", to:"찍었어요", a:"とりました", o:["とました","とるました","とりません"], why:"る 앞이 と(お단)라서 1그룹: る→り."},
+
+  {k:"함정", d:"かえる", m:"돌아가다", to:"돌아가요", a:"かえります", o:["かえます","かえるます","かいります"], why:"생긴 건 2그룹인데 1그룹 예외! る→り."},
+  {k:"함정", d:"はいる", m:"들어가다", to:"들어가요", a:"はいります", o:["はいます","はいるます","はります"], why:"はいる도 1그룹 예외. はいます ✗"},
+  {k:"함정", d:"はしる", m:"달리다", to:"달려요", a:"はしります", o:["はします","はしるます","はさります"], why:"はしる도 1그룹 예외."},
+  {k:"함정", d:"くる", m:"오다", to:"와요", a:"きます", o:["くります","くます","こます"], why:"3그룹 불규칙: くる → きます."},
+  {k:"함정", d:"する", m:"하다", to:"해요", a:"します", o:["すります","すます","さます"], why:"3그룹 불규칙: する → します."},
+  {k:"함정", d:"くる", m:"오다", to:"안 왔어요", a:"きませんでした", o:["くりませんでした","くませんでした","きません"], why:"くる → き + ませんでした."},
+  {k:"함정", d:"おきる", m:"일어나다", to:"일어나요", a:"おきます", o:["おきります","おくます","おけます"], why:"2그룹: る만 떼기. おきります ✗"},
+  {k:"함정", d:"のる", m:"타다", to:"타요", a:"のります", o:["のます","のるます","のれます"], why:"る 앞이 の(お단)라서 1그룹: る→り. のます ✗"},
+  {k:"함정", d:"わかる", m:"알다", to:"알아요", a:"わかります", o:["わかます","わかるます","わけます"], why:"る 앞이 か(あ단)라서 1그룹."},
+  {k:"함정", d:"おりる", m:"내리다", to:"내려요", a:"おります", o:["おりります","おるます","のります"], why:"2그룹: る만 떼고 ます. のります는 '타요'."},
+
+  {k:"빈칸", sent:"きのう えいが{を} ＿＿。", ko:"어제 영화를 봤어요.", a:"みました", o:["みます","みません","みませんか"], why:"きのう(어제) → 지난 일이라 ました."},
+  {k:"빈칸", sent:"あした おおさか{へ} ＿＿。", ko:"내일 오사카에 가요.", a:"いきます", o:["いきました","いきませんでした","いくます"], why:"あした(내일) → 앞으로의 일은 ます."},
+  {k:"빈칸", sent:"けさ あさごはん{を} ＿＿。", ko:"오늘 아침에 아침밥을 안 먹었어요.", a:"たべませんでした", o:["たべません","たべました","たべます"], why:"'안 먹었어요' = 과거 부정 ませんでした. たべません은 '안 먹어요'."},
+  {k:"빈칸", sent:"わたし{は} おさけ{を} ＿＿。", ko:"저는 술을 안 마셔요. (평소에)", a:"のみません", o:["のみませんでした","のみました","のむません"], why:"평소에 안 하는 것 → ません."},
+  {k:"빈칸", sent:"まいにち にほんご{を} べんきょう＿＿。", ko:"매일 일본어를 공부해요.", a:"します", o:["しました","きます","すます"], why:"べんきょうする → べんきょうします. まいにち(매일)라서 현재."},
+  {k:"빈칸", sent:"ゆうべ じゅうじ{に} ＿＿。", ko:"어젯밤 10시에 잤어요.", a:"ねました", o:["ねます","ねりました","ねませんでした"], why:"ねる(2그룹) → ね + ました."},
+  {k:"빈칸", sent:"「おちゃ{を} のみます{か}。」 「いいえ、＿＿。」", ko:"「차 마셔요?」 「아뇨, 안 마셔요.」", a:"のみません", o:["のみます","のみました","のみませんでした"], why:"いいえ + ますか 질문 → ません."},
+  {k:"빈칸", sent:"「きのう おおさかじょう{に} いきました{か}。」 「はい、＿＿。」", ko:"「어제 오사카성에 갔어요?」 「네, 갔어요.」", a:"いきました", o:["いきます","いきません","いきませんでした"], why:"과거 질문(ましたか)에 はい → ました."},
+  {k:"빈칸", sent:"「きのう おおさかじょう{に} いきました{か}。」 「いいえ、＿＿。」", ko:"「어제 오사카성에 갔어요?」 「아뇨, 안 갔어요.」", a:"いきませんでした", o:["いきません","いきました","いきます"], why:"과거 질문에 いいえ → ませんでした. いきません은 '안 가요'."},
+  {k:"빈칸", sent:"えき{で} ともだち{を} ＿＿。", ko:"역에서 친구를 기다려요.", a:"まちます", o:["まつます","まちません","まします"], why:"まつ → まちます."},
+  {k:"빈칸", sent:"でんしゃ{に} ＿＿。", ko:"전철을 타요.", a:"のります", o:["のます","おります","のりました"], why:"のる → のります. おります는 '내려요'."},
+  {k:"빈칸", sent:"つぎ{の} えき{で} ＿＿。", ko:"다음 역에서 내려요.", a:"おります", o:["のります","おきます","おりります"], why:"おりる(2그룹) → おります. おきます는 '일어나요'."},
+  {k:"빈칸", sent:"ここ{で} しゃしん{を} ＿＿。", ko:"여기서 사진을 찍었어요.", a:"とりました", o:["とります","とりませんでした","とるました"], why:"찍었어요 = 지난 일 → ました."},
+  {k:"빈칸", sent:"にほんご{が} すこし ＿＿。", ko:"일본어를 조금 알아요.", a:"わかります", o:["わかます","わかりません","わかりませんでした"], why:"わかる → わかります. (참고: わかりました = 알겠습니다)"},
+  {k:"빈칸", sent:"かんこく{から} ＿＿。", ko:"한국에서 왔어요.", a:"きました", o:["いきました","くりました","きます"], why:"くる(오다)의 과거 → きました. いきました는 '갔어요'."},
+
+  {k:"뜻", show:"かいます", a:"사요", o:["가요","와요","먹어요"], why:"かう(사다) → かいます."},
+  {k:"뜻", show:"きます", a:"와요", o:["가요","해요","기다려요"], why:"くる(오다) → きます. 가요는 いきます."},
+  {k:"뜻", show:"おります", a:"내려요", o:["일어나요","타요","들어가요"], why:"おりる(내리다) → おります."},
+  {k:"뜻", show:"あいます", a:"만나요", o:["사요","기다려요","말해요"], why:"あう(만나다) → あいます. 사람 뒤에 に를 써요."},
+  {k:"뜻", show:"わかりません", a:"몰라요", o:["알아요","알았어요","몰랐어요"], why:"わかる + ません = 몰라요(모르겠어요)."},
+  {k:"뜻", show:"たべませんでした", a:"안 먹었어요", o:["안 먹어요","먹었어요","먹어요"], why:"ませんでした = 과거 부정."},
+];
+const KINDS = {변형:"모양 바꾸기", 함정:"그룹 함정", 빈칸:"문장 완성", 뜻:"뜻 고르기"};
+const N = 15;
+
+// ───────── 표기 도우미 ─────────
+const KANA = {あ:"a",い:"i",う:"u",え:"e",お:"o",か:"ka",き:"ki",く:"ku",け:"ke",こ:"ko",さ:"sa",し:"shi",す:"su",せ:"se",そ:"so",
+  た:"ta",ち:"chi",つ:"tsu",て:"te",と:"to",な:"na",に:"ni",ぬ:"nu",ね:"ne",の:"no",は:"ha",ひ:"hi",ふ:"fu",へ:"he",ほ:"ho",
+  ま:"ma",み:"mi",む:"mu",め:"me",も:"mo",や:"ya",ゆ:"yu",よ:"yo",ら:"ra",り:"ri",る:"ru",れ:"re",ろ:"ro",わ:"wa",を:"o",ん:"n",
+  が:"ga",ぎ:"gi",ぐ:"gu",げ:"ge",ご:"go",ざ:"za",じ:"ji",ず:"zu",ぜ:"ze",ぞ:"zo",だ:"da",ぢ:"ji",づ:"zu",で:"de",ど:"do",
+  ば:"ba",び:"bi",ぶ:"bu",べ:"be",ぼ:"bo",ぱ:"pa",ぴ:"pi",ぷ:"pu",ぺ:"pe",ぽ:"po"};
+const SMALL = {ゃ:"a",ゅ:"u",ょ:"o"};
+const PUNCT = {"。":".","、":",","？":"?","！":"!","「":"“","」":"”"};
+const PART_READ = {は:"wa",へ:"e",を:"o"};
+function romaji(kana){
+  let out="", dbl=false;
+  for(const ch of kana){
+    if(ch==="っ"){ dbl=true; continue; }
+    if(SMALL[ch] && out){ out = /(sh|ch|j)i$/.test(out) ? out.slice(0,-1)+SMALL[ch] : out.slice(0,-1)+"y"+SMALL[ch]; continue; }
+    let r = KANA[ch] ?? PUNCT[ch]; if(r==null){ out+=ch; continue; }
+    if(dbl){ r = (r.startsWith("ch") ? "t" : r[0]) + r; dbl=false; }
+    out+=r;
+  }
+  return out;
+}
+// "きのう えいが{を} み[ました]。" → "Kinou eiga o mimashita."
+function rom(s){
+  const t = s.replace(/[\[\]]/g,"").split(/(\{[^}]+\}|＿＿|\s+)/).filter(Boolean).map(x=>{
+    if(x[0]==="{") { const p=x.slice(1,-1); return " "+(PART_READ[p]||romaji(p))+" "; }
+    if(x==="＿＿") return " ___ ";
+    if(/^\s+$/.test(x)) return " ";
+    return romaji(x);
+  }).join("");
+  const r = t.replace(/masendeshita/g,"masen deshita").replace(/(\S)desu/g,"$1 desu")
+    .replace(/\s+/g," ").replace(/\s+([.,?!”])/g,"$1").replace(/,(\S)/g,", $1").replace(/“\s+/g,"“").replace(/”\s*“/g,"” “").trim();
+  return r.replace(/(^|“)([a-z])/g,(m,a,b)=>a+b.toUpperCase());  // 문장·따옴표 첫 글자 대문자
+}
+const plain = s => s.replace(/[\[\]{}]/g,"").replace(/＿＿/g,"");
+const hira = s => s.replace(/\[([^\]]+)\]/g,'<span class="p">$1</span>').replace(/\{([^}]+)\}/g,"$1").replace(/＿＿/g,'<span class="blank"></span>');
+const sent = s => `<span class="s" data-say="${plain(s)}"><span class="h">${hira(s)}</span><span class="r">${rom(s)}</span></span>`;
+const fill = (s,a) => s.replace("＿＿", `[${a}]`);
+// ます형의 바뀌는 꼬리에 형광펜: のみませんでした → のみ[ませんでした]
+const mark = w => w.replace(/(ます|ません|ました|ませんでした)$/, "[$1]");
+
+const $ = s => document.querySelector(s);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang="ja-JP"; u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("ja")); if(v) u.voice=v; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+document.addEventListener("click",e=>{
+  const v=e.target.closest(".vb[data-say]"); if(v) return speak(v.dataset.say);
+  const s=e.target.closest(".s[data-say]"); if(!s || s.closest("button")) return;
+  const r=e.target.closest(".r"); if(r){ r.classList.toggle("on"); return; }  // 로마자 줄: 보이기/가리기
+  speak(s.dataset.say);                                                      // 히라가나: 소리
+});
+$("#romAll").onclick=()=>{ const on=document.body.classList.toggle("rom-all");
+  $("#romAll").textContent = on ? "로마자 모두 가리기" : "로마자 모두 보기"; };
+
+// ───────── ①~④ ─────────
+$("#formList").innerHTML = FORMS.map(([k,j,ko,w])=>`<div class="form"><div class="k">${k}</div>${sent(j)}<div class="ko">${ko}</div><div class="when">${w}</div></div>`).join("");
+$("#verbList").innerHTML = VERBS.map(([d,m,ko,g,x])=>`<div class="vb" data-say="${m}"><span class="d">${d}</span><span class="arrow">→</span>
+  <span class="m">${m}</span><span class="ko">${ko}<br><span class="gp ${x?"x":""}">${g}그룹${x?" 예외":""}</span></span></div>`).join("");
+const side = ([j,k,x]) => `<div class="${x?"x":""}">${sent(j)}<div class="ko">${k}</div></div>`;
+$("#pairList").innerHTML = PAIRS.map(p=>`<div class="pair"><h3>${p.t}</h3>
+  <div class="vs">${side(p.a)}${side(p.b)}</div><div class="tip">💡 ${p.tip}</div></div>`).join("");
+
+// ───────── ⑤ 퀴즈 ─────────
+const app = $("#quiz");
+let Q=null;
+function pickSet(){ // 종류가 고루 섞이게
+  const by={}; shuffle(BANK).forEach(b=>(by[b.k]=by[b.k]||[]).push(b));
+  const want={변형:4,함정:4,빈칸:5,뜻:2}, out=[];
+  for(const k in want) out.push(...(by[k]||[]).slice(0,want[k]));
+  return shuffle(out).slice(0,N);
+}
+function start(list){ Q={list:list.map(b=>({b, opts:shuffle([b.a,...b.o])})), i:0, picked:null, right:0, wrong:[]}; show(); app.scrollIntoView({behavior:"smooth"}); }
+
+function home(){
+  const best=store("vb-best");
+  app.innerHTML=`<h2><span class="n">5</span>헷갈리는 문제 풀기</h2>
+    <p class="sub">한 번에 ${N}문제. 풀 때마다 바로 정답과 이유를 알려줘요. 숫자키 1~4로도 고를 수 있어요.</p>
+    <ul class="kinds"><li><b>모양 바꾸기</b> — たべる를 '안 먹었어요'로 바꾸면?</li>
+    <li><b>그룹 함정</b> — かえる(돌아가다)의 ます형은? (かえます ✗)</li>
+    <li><b>문장 완성</b> — きのう えいがを ＿＿ (봤어요)</li><li><b>뜻 고르기</b> — おります는 무슨 뜻?</li></ul>
+    <div class="row"><button class="main" id="go">문제 풀기 시작</button><a href="#pairs"><button>헷갈리는 짝 먼저 보기</button></a></div>
+    <p class="best">${best!=null?`최고 점수 ${best} / ${N}`:"아직 기록이 없어요"}</p>`;
+  $("#go").onclick=()=>start(pickSet());
+}
+const optHtml = (b,o) => b.k==="뜻" ? `<span class="kt">${o}</span>` : `<span class="pt">${o}</span>`;
+const ansSent = b => b.k==="빈칸" ? fill(b.sent,b.a) : b.k==="뜻" ? mark(b.show) : mark(b.a);
+function show(){
+  const it=Q.list[Q.i], b=it.b, n=Q.list.length, done=Q.picked!=null, ok=done&&it.opts[Q.picked]===b.a;
+  let body="";
+  if(b.k==="빈칸") body=`<p class="ask">빈칸에 알맞은 동사는?</p><div class="sent">${sent(b.sent)}</div><p class="ko-q">${b.ko}</p>`;
+  else if(b.k==="뜻") body=`<p class="ask">이 말의 뜻은?</p><div class="bigw">${b.show}</div>`;
+  else body=`<p class="ask"><span class="jp">${b.d}</span> (${b.m})를 <b>'${b.to}'</b>로 바꾸면?</p>`;
+  app.innerHTML=`<div class="top"><span>${Q.i+1} / ${n} · 맞힘 ${Q.right}</span><button id="quit" style="font-size:12px;padding:3px 10px">그만하기</button></div>
+    <div class="bar"><i style="width:${(Q.i+(done?1:0))/n*100}%"></i></div>
+    <span class="tag">${KINDS[b.k]}</span>${body}
+    <div class="opts">${it.opts.map((o,k)=>{ let c=""; if(done){ if(o===b.a) c="right"; else if(k===Q.picked) c="wrong"; }
+      return `<button class="${c}" data-k="${k}" ${done?"disabled":""}>${optHtml(b,o)}</button>`; }).join("")}</div>
+    ${done?`<div class="fb ${ok?"":"no"}" role="status"><img src="${ok?"../chiikawa/chii.jpg":"../chiikawa/hachi.jpg"}" alt="">
+      <div><b>${ok?"⭕ 정답! えらい！":"❌ 아쉬워요 — 정답은 "+b.a}</b>
+      <div>${sent(ansSent(b))}</div><div class="why">${b.why}</div></div></div>
+      <div class="next"><button class="main" id="next">${Q.i+1<n?"다음 문제":"결과 보기"}</button></div>`:""}`;
+  $("#quit").onclick=()=>{ Q=null; home(); };
+  app.querySelector(".opts").onclick=e=>{ const x=e.target.closest("button[data-k]"); if(x) answer(+x.dataset.k); };
+  if(done){ $("#next").onclick=next; $("#next").focus({preventScroll:true}); }
+}
+function answer(k){
+  if(Q.picked!=null) return; Q.picked=k;
+  const it=Q.list[Q.i];
+  if(it.opts[k]===it.b.a) Q.right++; else Q.wrong.push({b:it.b, mine:it.opts[k]});
+  speak(plain(ansSent(it.b)));
+  show();
+}
+function next(){ Q.i++; Q.picked=null; if(Q.i>=Q.list.length) result(); else show(); }
+
+function result(){
+  const n=Q.list.length, r=Q.right, rate=r/n;
+  if(n===N) store("vb-best", Math.max(store("vb-best")||0, r));
+  const face = rate>=.9?"../chiikawa/chii.jpg":rate>=.7?"../chiikawa/usagi.jpg":"../chiikawa/hachi.jpg";
+  const msg = rate>=.9?"완벽해요! ます형 마스터 すごい！":rate>=.7?"잘했어요! 틀린 것만 다시 보면 완벽해요.":"괜찮아요, 헷갈리는 짝을 한 번 더 보고 다시 도전!";
+  const qTxt = b => b.k==="빈칸" ? b.ko : b.k==="뜻" ? `${b.show}의 뜻` : `${b.d}(${b.m}) → '${b.to}'`;
+  app.innerHTML=`<div class="result"><img class="face" src="${face}" alt="">
+    <div class="score">${r}<small> / ${n}</small></div><p><b>${msg}</b></p>
+    <div class="center">${Q.wrong.length?`<button class="main" id="retry">틀린 ${Q.wrong.length}문제 다시</button>`:""}<button id="again">새 문제</button><button id="home">처음으로</button></div>
+    <div class="review">${Q.wrong.length?`<h3>틀린 문제</h3>`+Q.wrong.map(w=>`<div class="rv"><div class="q">${qTxt(w.b)}</div>
+      <div>정답 <span class="a">${w.b.a}</span> · 내 답 <span class="a" style="color:var(--bad)">${w.mine}</span></div><div class="q">${w.b.why}</div></div>`).join(""):`<div class="allok">전부 맞았어요! 💮</div>`}</div></div>`;
+  if($("#retry")) $("#retry").onclick=()=>start(Q.wrong.map(w=>w.b));
+  $("#again").onclick=()=>start(pickSet());
+  $("#home").onclick=()=>{ Q=null; home(); };
+  app.scrollIntoView({behavior:"smooth"});
+}
+document.addEventListener("keydown",e=>{
+  if(!Q||e.ctrlKey||e.metaKey||e.altKey||Q.i>=Q.list.length) return;
+  if(Q.picked==null && /^[1-4]$/.test(e.key)){ e.preventDefault(); answer(+e.key-1); }
+});
+home();
+</script>
+</body>
+</html>
